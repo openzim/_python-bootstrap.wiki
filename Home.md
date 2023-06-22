@@ -1,23 +1,51 @@
-This layout is very similar but not identical to the `hacth new` one.
+Our layout is very similar but not identical to the `hatch new` one. Always check `main` branch for latest _recommendations_.
 
-```
-├── .github
-│   └── workflows
-│       │── QA.yaml
-│       │── Publish.yaml
-│       └── Tests.yaml
-├── .gitignore
-├── .pre-commit-config.yaml
-├── CHANGELOG.md
-├── LICENSE
-├── README.md
-├── pyproject.toml
-├── src
-│   └── package_name
-│       │── __about__.py
-│       └── __init__.py
-└── tasks.py
-└── tests
+## Using Hatch
+
+```sh
+❯ pip install hatch
+
+# local install (in default env) / re-sync packages
+❯ hatch run pip list
+❯ pre-commit install
+
+# scripts discovery
+❯ hatch env show
+
+# linting, testing, coverage, checking
+❯ hatch run lint:tall
+❯ hatch run lint:fixall
+# run tests on all matrixed' envs
+❯ hatch run test:run
+# run tests in a single matrixed' env
+❯ hatch env run -e test -i py=3.11 coverage
+# run static type checks
+❯ hatch env run check:all
+
+# building packages
+❯ hatch build
 ```
 
-Up-to-date version at https://github.com/openzim/_python-bootstrap/
+## _Bare_ Python
+
+```sh
+❯ python3 -m venv .env && source .env/bin/activate
+
+# local install / install newly added packages
+❯ pip install -e .[dev]
+❯ pre-commit install
+
+# scripts discovery
+❯ inv -l
+
+# linting, testing, coverage, static type checks
+❯ inv lintall
+❯ inv fixall
+❯ inv test
+❯ inv coverage
+❯ inv checkall
+
+# building packages
+❯ pip install build
+❯ python3 -m build
+```
