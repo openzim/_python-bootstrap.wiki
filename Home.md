@@ -1,4 +1,4 @@
-Our layout is very similar but not identical to the `hatch new` one. Always check `main` branch for latest _recommendations_.
+Please check our [[Policy]] first.
 
 ## Using Hatch
 
