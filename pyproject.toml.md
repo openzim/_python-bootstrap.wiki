@@ -16,6 +16,7 @@ Version must be dynamic and set once in code. `module.__about__` usually.
 - Solely specified in this file.
 - Projects that are not meant to interact with others (tools vs library) use strict matching versions.
 - Libraries and alike uses ranges when possible (semantic versioning).
+- Only direct dependencies (unless required to bypass a sub-dependency issue)
 
 ### Linting
 
