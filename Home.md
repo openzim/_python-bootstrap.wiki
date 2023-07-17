@@ -13,7 +13,7 @@ Please check our [[Policy]] first.
 ❯ hatch env show
 
 # linting, testing, coverage, checking
-❯ hatch run lint:tall
+❯ hatch run lint:all
 ❯ hatch run lint:fixall
 # run tests on all matrixed' envs
 ❯ hatch run test:run
