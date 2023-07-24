@@ -1,4 +1,6 @@
-You will find in this page our guidelines to create a Dockerfile to create a Docker image from `openzim` and associated repositories for our Python projects.
+You will find in this page our guidelines to 
+- create a Dockerfile to create a Docker image from `openzim` and associated repositories for our Python projects
+- create a Github action to build and publish the Docker image to a registry
 
 # Dockerfile
 
@@ -41,7 +43,7 @@ on:
 
 ## Publish action
 
-Except if not appropriate, we recommend to use our specific Github action : [openzim/docker-publish-action](https://github.com/openzim/docker-publish-action)
+Except if not appropriate, we recommend to use our specific Github action : [openzim/docker-publish-action](https://github.com/openzim/docker-publish-action) which handles building the image and publishing it.
 
 Some quirks not to forget:
 - Image name convention is to use dashes not underscores
