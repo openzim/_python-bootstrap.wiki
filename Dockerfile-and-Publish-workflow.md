@@ -1,5 +1,7 @@
 You will find in this page our guidelines to create a Dockerfile to create a Docker image from `openzim` and associated repositories for our Python projects.
 
+# Dockerfile
+
 ## Base image
 - use Debian images, based on the current [stable](https://www.debian.org/releases/) release (e.g. bookworm as of July 2023)
 - use `slim` whenever it is sufficient
@@ -24,3 +26,26 @@ RUN apt-get update \
     build \
     pip
 ```
+
+# Github Workflow
+
+## When 
+
+Publishing to the registry should be done on Github release event.
+
+```
+on:
+  release:
+    types: [published]
+```
+
+## Publish action
+
+Except if not appropriate, we recommend to use our specific Github action : [openzim/docker-publish-action](https://github.com/openzim/docker-publish-action)
+
+Some quirks not to forget:
+- Image name convention is to use dashes not underscores
+
+## Registry
+
+We publish our images on ghcr.io
