@@ -17,7 +17,7 @@ You will find in this page our guidelines to:
 - when listing packages to be installed by apt, add each of the on a new line, one per line, alphabetically order
 - do not hesitate to add comments between lines to explain what is the reason / purpose of the next line
 
-# CMD
+## CMD
 - add a command which displays the program help
 - do not include `apt-get clean` command since official Debian and Ubuntu images [automatically run apt-get clean](https://github.com/moby/moby/blob/03e2923e42446dbb830c654d0eec323a0b4ef02a/contrib/mkimage/debootstrap#L82-L105), so explicit invocation is not required
 
