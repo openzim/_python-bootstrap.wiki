@@ -1,6 +1,6 @@
-You will find in this page our guidelines to 
-- create a Dockerfile to create a Docker image from `openzim` and associated repositories for our Python projects
-- create a Github action to build and publish the Docker image to a registry
+You will find in this page our guidelines to:
+- create a Dockerfile to build a Docker image 
+- create a Github workflow to build and publish the Docker image to a registry
 
 # Dockerfile
 
