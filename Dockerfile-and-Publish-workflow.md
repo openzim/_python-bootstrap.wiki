@@ -11,14 +11,16 @@ You will find in this page our guidelines to:
 - for Python 3.11 in July 2023, our preference is hence `python:3.11-slim-bookworm` and then `python:3.11-bookworm`
 
 ## RUN commands
-- when linking multiple command, place the `&&` sign at the beginning of the line
 - when using multiple lines, add a space before the `\` sign
+- when linking multiple command, place the `&&` sign at the beginning of the next line
+- on multiple lines, align the start of the commands, not the `&&`
 - when listing packages to be installed by apt, add each of the on a new line, one per line, alphabetically order
 - do not hesitate to add comments between lines to explain what is the reason / purpose of the next line
 - do not include `apt-get clean` command since official Debian and Ubuntu images [automatically run apt-get clean](https://github.com/moby/moby/blob/03e2923e42446dbb830c654d0eec323a0b4ef02a/contrib/mkimage/debootstrap#L82-L105), so explicit invocation is not required
 
+
 Sample:
-```
+```dockerfile
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
     # locales required if tool has any i18n support
