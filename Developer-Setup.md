@@ -42,7 +42,10 @@ The key part is the symlink to `.venv` so that LSP-pyright and other tool can au
 - macOS
 - [brew](https://brew.sh/)
 - [pyenv](https://github.com/pyenv/pyenv) (installed with brew) 
-- Python for each supported and released minor versions (i.e. security + bugfix on https://devguide.python.org/versions/), all set in `/Users/<username>/.python-version` (i.e. available when looking for a version)
+- Python:
+  - at least each supported and released minor versions (i.e. security + bugfix on https://devguide.python.org/versions/)
+  - installed with `pyenv install x.y.z`
+  - all supported and released minor versions are set in `/Users/<username>/.python-version` (i.e. available when looking for a version with python, python3, python3.x, ...)
 - [hatch](https://pypi.org/project/hatch/) installed globally
 - [Visual Studio Code](https://github.com/microsoft/vscode) with following extensions (more or less related to Python development)
   - Black Formater (Microsoft)
