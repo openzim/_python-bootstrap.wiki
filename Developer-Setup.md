@@ -35,3 +35,57 @@ ln -s "$(hatch env find)" .venv
 ```
 
 The key part is the symlink to `.venv` so that LSP-pyright and other tool can automatically find the environment and properly detect the installed dependencies.
+
+
+## [benoit74](https://github.com/benoit74)'s with Visual Studio Code
+
+- macOS
+- [brew](https://brew.sh/)
+- [pyenv](https://github.com/pyenv/pyenv) (installed with brew) 
+- Python for each supported and released minor versions (i.e. security + bugfix on https://devguide.python.org/versions/), all set in `/Users/<username>/.python-version` (i.e. available when looking for a version)
+- [hatch](https://pypi.org/project/hatch/) installed globally
+- [Visual Studio Code](https://github.com/microsoft/vscode) with following extensions (more or less related to Python development)
+  - Black Formater (Microsoft)
+  - Dev Containers (Microsoft)
+  - Docker (Microsoft)
+  - Excalidraw (pomdtr)
+  - Even Better TOML (tamasfe)
+  - GitLens (GitKraken)
+  - Jupyter (Microsoft)
+  - Pylance (Microsoft)
+  - Python (Microsoft)
+  - Remote Development (Microsoft)
+  - Ruff (Astral Software)
+  - Volar (Vue)
+  - YAML (Red Hat)
+
+Hatch is configured with an additional section in `config.toml` (configuration file is located in `~/Library/Application Support/hatch`, see https://hatch.pypa.io/latest/config/hatch/, correct file is shown by `hatch status` in any case).
+```
+[dirs.env]
+virtual = ".hatch"
+```
+
+This additional Hatch config section ensures that all virtual environments (the only built-in environment in hatch is `virtual` - for now at least) are created in a `.hatch` subfolder inside the project folder ; it is mandatory so that Visual Studio Code will be able to find these dependencies.
+
+On every project, create a local `.vscode/settings.json` to automatically format your code (adjust typeCheckingMode depending on your project):
+``` json
+{
+
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": true
+        },
+    },
+    "python.analysis.typeCheckingMode": "basic",
+}
+```
+
+When starting to work on a project, start a shell on default env + installing dependencies + start VSCode ; starting VSCode from inside the hatch shell ensures he will find automatically the proper Python version and dependencies
+
+```sh
+hatch shell
+pip install '.[dev]'
+code .
+```
