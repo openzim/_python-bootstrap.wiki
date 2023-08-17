@@ -67,7 +67,7 @@ virtual = ".hatch"
 
 This additional Hatch config section ensures that all virtual environments (the only built-in environment in hatch is `virtual` - for now at least) are created in a `.hatch` subfolder inside the project folder ; it is mandatory so that Visual Studio Code will be able to find these dependencies.
 
-On every project, create a local `.vscode/settings.json` to automatically format your code (adjust typeCheckingMode depending on your project):
+On every project, create a local `.vscode/settings.json` to automatically format your code (adjust `typeCheckingMode` depending on your project):
 ``` json
 {
 
