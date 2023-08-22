@@ -58,6 +58,7 @@ The key part is the symlink to `.venv` so that LSP-pyright and other tool can au
   - Pylance (Microsoft)
   - Python (Microsoft)
   - Remote Development (Microsoft)
+  - reStructuredText (LeXtudio Inc.)
   - Ruff (Astral Software)
   - Volar (Vue)
   - YAML (Red Hat)
